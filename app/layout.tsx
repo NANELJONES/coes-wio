@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "./components/Nav";
 import LenisProvider from "./components/LenisProvider";
 import { SchoolProvider } from "@/contexts/SchoolContext";
+import { Analytics } from "@vercel/analytics/next";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -38,6 +39,7 @@ export default function RootLayout({
             {children}
           </SchoolProvider>
         </LenisProvider>
+        <Analytics />
       </body>
     </html>
   );
