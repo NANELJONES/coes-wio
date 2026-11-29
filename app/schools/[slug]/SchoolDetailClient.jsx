@@ -4,7 +4,8 @@ import React, { useMemo, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSchoolContext } from "@/contexts/SchoolContext";
-import GallerySection from "@/app/components/GallerySection";
+import SchoolGallery from "@/app/components/SchoolGallery";
+import SchoolActivities from "@/app/components/SchoolActivities";
 import SectionNavigation from "@/app/components/SectionNavigation";
 import { RichText } from "@graphcms/rich-text-react-renderer";
 import { transformSchoolData } from "@/lib/schoolTransform";
@@ -61,6 +62,8 @@ export default function SchoolDetailClient({ slug }) {
   const [transformedSchool, setTransformedSchool] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showActivities, setShowActivities] = useState(false);
+  const [showGallery, setShowGallery] = useState(false);
 
   useEffect(() => {
     const fetchSchool = async () => {
@@ -104,7 +107,10 @@ export default function SchoolDetailClient({ slug }) {
     if (transformedSchool?.country || transformedSchool?.status) {
       items.push({ id: "info", title: "Info" });
     }
-    if (transformedSchool?.gallery?.length > 0) {
+    if (showActivities) {
+      items.push({ id: "activities", title: "Activities" });
+    }
+    if (showGallery) {
       items.push({ id: "gallery", title: "Gallery" });
     }
     if (transformedSchool?.funders?.length > 0) {
@@ -114,7 +120,7 @@ export default function SchoolDetailClient({ slug }) {
       items.push({ id: "school-partners", title: "School partners" });
     }
     return items;
-  }, [transformedSchool, school]);
+  }, [transformedSchool, school, showActivities, showGallery]);
 
   const previousSchools = useMemo(() => {
     if (!schools || schoolsLoading || !transformedSchool) return [];
@@ -425,11 +431,8 @@ export default function SchoolDetailClient({ slug }) {
               </section>
             ) : null}
 
-            {transformedSchool.gallery?.length > 0 ? (
-              <section id="gallery">
-                <GallerySection images={transformedSchool.gallery} />
-              </section>
-            ) : null}
+            <SchoolActivities schoolId={school.id} onAvailability={setShowActivities} />
+            <SchoolGallery schoolId={school.id} onAvailability={setShowGallery} />
 
             {transformedSchool.funders?.length > 0 ? (
               <section id="funders">
