@@ -106,7 +106,7 @@ export default function ActivitiesPage() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-[2000px] bg-white px-4 pb-20 pt-24 text-primary_color md:px-8 lg:px-12">
       <header className="mb-8 border-b border-primary_color/15 pb-6">
-        <h1 className="heading_text">activities</h1>
+        <h1 className="heading_text">project track</h1>
       </header>
 
       <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -174,9 +174,9 @@ export default function ActivitiesPage() {
       </div>
 
       <div ref={sentinelRef} className="h-12" />
-      {loading ? <p className="text-sm text-primary_color/70">Loading activities...</p> : null}
+      {loading ? <p className="text-sm text-primary_color/70">Loading project tracks...</p> : null}
       {!loading && !error && !items.length ? (
-        <p className="text-sm text-primary_color/70">No activities match these filters.</p>
+        <p className="text-sm text-primary_color/70">No project tracks match these filters.</p>
       ) : null}
     </main>
   );

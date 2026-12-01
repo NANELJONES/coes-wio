@@ -129,50 +129,60 @@ function YearSection({ year, eager = false, onActive, sectionRef }) {
           return (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-primary_color/20 bg-white p-6 shadow-sm"
+              className="flex flex-col overflow-hidden rounded-2xl border border-primary_color/20 bg-white shadow-sm"
             >
-              <div>
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="inline-flex items-center rounded-full border border-primary_color/20 bg-primary_color/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">
-                    COES-WIO
-                  </span>
-                  {item.schoolYear ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-primary_color/70">
-                      <HiCalendar className="h-3.5 w-3.5" />
-                      {item.schoolYear}
+              {item.imageUrl && item.mediaType !== "video" ? (
+                <div className="relative aspect-[3/4] w-full bg-primary_color/10">
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.title || "COES-WIO participant"}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ) : null}
+
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="inline-flex items-center rounded-full border border-primary_color/20 bg-primary_color/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">
+                      COES-WIO
                     </span>
+                    {item.schoolYear ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-primary_color/70">
+                        <HiCalendar className="h-3.5 w-3.5" />
+                        {item.schoolYear}
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="mb-3 text-primary_color/20">
+                    <QuoteIcon className="h-8 w-8" />
+                  </div>
+                  <blockquote className="text-sm leading-relaxed text-primary_color/90">
+                    &ldquo;{displayText}&rdquo;
+                  </blockquote>
+                  {isLong ? (
+                    <button
+                      type="button"
+                      onClick={() => setExpanded((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
+                      className="mt-2 border-0 bg-transparent p-0 text-xs font-semibold text-primary_color hover:underline"
+                    >
+                      {isExpanded ? "Show Less" : "Read Full Testimonial"}
+                    </button>
                   ) : null}
                 </div>
-                <div className="mb-3 text-primary_color/20">
-                  <QuoteIcon className="h-8 w-8" />
-                </div>
-                <blockquote className="text-sm leading-relaxed text-primary_color/90">
-                  &ldquo;{displayText}&rdquo;
-                </blockquote>
-                {isLong ? (
-                  <button
-                    type="button"
-                    onClick={() => setExpanded((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
-                    className="mt-2 border-0 bg-transparent p-0 text-xs font-semibold text-primary_color hover:underline"
-                  >
-                    {isExpanded ? "Show Less" : "Read Full Testimonial"}
-                  </button>
-                ) : null}
-              </div>
 
-              <div className="mt-6 flex items-center gap-3 border-t border-primary_color/10 pt-4">
-                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-primary_color/20 bg-primary_color/10">
-                  {item.imageUrl && item.mediaType !== "video" ? (
-                    <Image src={item.imageUrl} alt={item.title || "COES-WIO participant"} fill className="object-cover" />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-primary_color">
-                      <HiAcademicCap className="h-6 w-6 opacity-60" />
+                <div className="mt-6 flex items-center gap-3 border-t border-primary_color/10 pt-4">
+                  {!(item.imageUrl && item.mediaType !== "video") ? (
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-primary_color/20 bg-primary_color/10 text-primary_color">
+                      <HiAcademicCap className="h-7 w-7 opacity-60" />
                     </div>
-                  )}
-                </div>
-                <div>
-                  {item.title ? <p className="text-xs font-bold leading-snug">{item.title}</p> : null}
-                  {item.interest ? <p className="text-[11px] text-primary_color/60">{item.interest}</p> : null}
+                  ) : null}
+                  <div>
+                    {item.title ? <p className="text-base font-bold leading-snug">{item.title}</p> : null}
+                    {item.interest ? <p className="mt-1 text-sm text-primary_color/60">{item.interest}</p> : null}
+                  </div>
                 </div>
               </div>
             </article>

@@ -7,7 +7,7 @@ const SECTION_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
   { label: "Schools", href: "/schools" },
-  { label: "Activities", href: "/activities" },
+  { label: "Project Track", href: "/activities" },
   { label: "Community Voice", href: "/community-voice" },
   { label: "Testimonials", href: "/testimonials" },
   { label: "Objectives", href: "/#objectives" },

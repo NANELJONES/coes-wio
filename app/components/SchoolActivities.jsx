@@ -62,7 +62,7 @@ const SchoolActivities = ({ schoolId, onAvailability }) => {
 
   return (
     <section id="activities">
-      <h2 className="mb-3 text-lg font-semibold">Activities</h2>
+      <h2 className="mb-3 text-lg font-semibold">Project Track</h2>
       <div className="space-y-8">
         {groups.map((group) => (
           <div key={group.type}>

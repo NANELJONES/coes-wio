@@ -108,7 +108,7 @@ export default function SchoolDetailClient({ slug }) {
       items.push({ id: "info", title: "Info" });
     }
     if (showActivities) {
-      items.push({ id: "activities", title: "Activities" });
+      items.push({ id: "activities", title: "Project Track" });
     }
     if (showGallery) {
       items.push({ id: "gallery", title: "Gallery" });
