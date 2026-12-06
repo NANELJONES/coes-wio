@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { fetchActivityContents } from "../../../lib/hygraph";
-import { isActivityGroup } from "../../../lib/activityGroups";
 
 export async function GET(request) {
   try {
@@ -9,13 +8,6 @@ export async function GET(request) {
     const skip = Number(searchParams.get("skip") || 0);
     const schoolId = searchParams.get("schoolId") || "";
     const activityType = searchParams.get("activityType") || "";
-
-    if (activityType && !isActivityGroup(activityType)) {
-      return NextResponse.json(
-        { success: false, message: "Invalid activity group" },
-        { status: 400 }
-      );
-    }
 
     const { items, pageInfo } = await fetchActivityContents({
       first: Number.isFinite(first) && first > 0 ? Math.min(first, 50) : 12,

@@ -2,12 +2,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import MediaTiles from "@/app/components/MediaTiles";
-import { ACTIVITY_GROUPS, groupActivities } from "@/lib/activityGroups";
+import { groupActivities } from "@/lib/activityGroups";
 
 const PAGE_SIZE = 12;
 
 export default function ActivitiesPage() {
   const [schools, setSchools] = useState([]);
+  const [activityTypes, setActivityTypes] = useState([]);
   const [schoolId, setSchoolId] = useState("all");
   const [activityType, setActivityType] = useState("all");
   const [items, setItems] = useState([]);
@@ -24,11 +25,17 @@ export default function ActivitiesPage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/schools?minimal=true&limit=100", { cache: "no-store" });
-        const json = await res.json();
-        if (!cancelled && json.success) setSchools(Array.isArray(json.data) ? json.data : []);
+        const [schoolsRes, typesRes] = await Promise.all([
+          fetch("/api/schools?minimal=true&limit=100", { cache: "no-store" }),
+          fetch("/api/activity-types", { cache: "no-store" }),
+        ]);
+        const schoolsJson = await schoolsRes.json();
+        const typesJson = await typesRes.json();
+        if (cancelled) return;
+        if (schoolsJson.success) setSchools(Array.isArray(schoolsJson.data) ? schoolsJson.data : []);
+        if (typesJson.success) setActivityTypes(Array.isArray(typesJson.data) ? typesJson.data : []);
       } catch (err) {
-        console.error("Failed to load schools for activity filters", err);
+        console.error("Failed to load activity filters", err);
       }
     })();
     return () => {
@@ -101,12 +108,16 @@ export default function ActivitiesPage() {
     return () => observer.disconnect();
   }, [fetchPage, items.length, hasMore]);
 
-  const groups = useMemo(() => groupActivities(items), [items]);
+  const preferredOrder = useMemo(
+    () => activityTypes.map((type) => type.activityName).filter(Boolean),
+    [activityTypes]
+  );
+  const groups = useMemo(() => groupActivities(items, preferredOrder), [items, preferredOrder]);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-[2000px] bg-white px-4 pb-20 pt-24 text-primary_color md:px-8 lg:px-12">
       <header className="mb-8 border-b border-primary_color/15 pb-6">
-        <h1 className="heading_text">project track</h1>
+        <h1 className="heading_text">Project Track</h1>
       </header>
 
       <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -126,16 +137,16 @@ export default function ActivitiesPage() {
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wider text-primary_color/70">
-          Activity group
+          Activity type
           <select
             value={activityType}
             onChange={(event) => setActivityType(event.target.value)}
             className="rounded-lg border border-primary_color/25 bg-white px-3 py-2 text-sm font-medium normal-case tracking-normal text-primary_color outline-none focus:border-primary_color"
           >
-            <option value="all">All groups</option>
-            {ACTIVITY_GROUPS.map((group) => (
-              <option key={group.value} value={group.value}>
-                {group.label}
+            <option value="all">All types</option>
+            {activityTypes.map((type) => (
+              <option key={type.id} value={type.id}>
+                {type.activityName}
               </option>
             ))}
           </select>
