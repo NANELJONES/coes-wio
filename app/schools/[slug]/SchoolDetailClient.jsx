@@ -108,7 +108,7 @@ export default function SchoolDetailClient({ slug }) {
       items.push({ id: "info", title: "Info" });
     }
     if (showActivities) {
-      items.push({ id: "activities", title: "Project Track" });
+      items.push({ id: "activities", title: "Project Tracks" });
     }
     if (showGallery) {
       items.push({ id: "gallery", title: "Gallery" });
@@ -431,7 +431,7 @@ export default function SchoolDetailClient({ slug }) {
               </section>
             ) : null}
 
-            <SchoolActivities schoolId={school.id} onAvailability={setShowActivities} />
+            <SchoolActivities onAvailability={setShowActivities} />
             <SchoolGallery schoolId={school.id} onAvailability={setShowGallery} />
 
             {transformedSchool.funders?.length > 0 ? (

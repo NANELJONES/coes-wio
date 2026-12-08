@@ -13,8 +13,8 @@ const SECTION_LINKS = [
   { label: "Affiliated Actions", href: "#affiliated" },
   { label: "Contact Us", href: "#contact" },
   { label: "Schools", href: "/schools" },
-  { label: "Project Track", href: "/activities" },
-  { label: "Community Voice", href: "/community-voice" },
+  { label: "Project Tracks", href: "/activities" },
+  { label: "Community Voices", href: "/community-voice" },
   { label: "Testimonials", href: "/testimonials" },
 ];
 

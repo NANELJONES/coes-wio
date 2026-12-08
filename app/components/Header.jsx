@@ -172,7 +172,7 @@ const Header = () => {
                 as="h5"
                 className="text-base md:text-lg leading-relaxed mb-6"
                 style={{ color: "var(--primary_color)" }}
-                text="The Coastal Ocean Environment School in the Western Indian Ocean (COES-WIO) is a regional school strengthening ocean science capacity across East Africa and beyond."
+                text="The Coastal Ocean Environment School in the Western Indian Ocean (COES-WIO) is a week-long, immersive summer school that brings together ocean scientists from around the world in the Western Indian Ocean region. It aims to foster meaningful collaboration and strengthen ocean science capacity in East Africa."
               />
               <br/>
               <FadeUpInView className="flex flex-wrap gap-4" delay={0.08}>
